@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ru" data-style="win11" data-mode="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmzLink</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fx.css">
+</head>
+<body oncontextmenu="return !!(event.target && event.target.closest && event.target.closest('input,textarea,.log-box'))">
+<div id="app" class="launching">
+  <div class="bg-deco" aria-hidden="true"></div>
+
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="brand" id="titleBrand" data-tauri-drag-region>
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M13.3 8.7H4.6V23.3H13.3M18.7 8.7H27.4V23.3H18.7M13.3 8.7L18.7 23.3M13.3 23.3L18.7 8.7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span class="brand-name dt" data-p="2" data-t="EmzLink" data-tauri-drag-region>EmzLink</span>
+    </div>
+    <div class="win-btns">
+      <button class="wb" id="btnMin" title="Свернуть" aria-label="Свернуть"><svg viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="wb" id="btnMax" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button class="wb close" id="btnClose" title="В трей" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="nav" id="nav">
+      <button class="nav-item on" data-view="home"><svg viewBox="0 0 24 24"><path d="M12 3v8.5" stroke-width="2.1" stroke-linecap="round" fill="none"/><path d="M6.6 6.8a7.5 7.5 0 1 0 10.8 0" stroke-width="2.1" stroke-linecap="round" fill="none"/></svg><span>Главная</span></button>
+      <button class="nav-item" data-view="services"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8" stroke-width="1.9" fill="none"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8" stroke-width="1.9" fill="none"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8" stroke-width="1.9" fill="none"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8" stroke-width="1.9" fill="none"/></svg><span>Сервисы</span></button>
+      <button class="nav-item" data-view="zapret"><svg viewBox="0 0 24 24"><path d="M5 6h8M17 6h2M5 12h2M11 12h8M5 18h10M19 18h0" stroke-width="1.9" stroke-linecap="round" fill="none"/><circle cx="15" cy="6" r="2" stroke-width="1.9" fill="none"/><circle cx="9" cy="12" r="2" stroke-width="1.9" fill="none"/><circle cx="17" cy="18" r="2" stroke-width="1.9" fill="none"/></svg><span>Zapret</span></button>
+      <button class="nav-item" data-view="diag"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Диагностика</span></button>
+      <button class="nav-item" data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke-width="1.9" fill="none"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Настройки</span></button>
+      <div class="nav-foot"><span class="led" id="navLed"></span><span id="navStatus">Выключено</span></div>
+    </nav>
+
+    <main class="content">
+
+      <!-- HOME -->
+      <section class="view on" id="v-home">
+        <div class="home alts-collapsed" id="homeGrid">
+          <div class="hero">
+            <div class="power-wrap" id="powerWrap" data-state="off">
+              <div class="power-burst" id="powerBurst" aria-hidden="true"></div>
+              <svg class="ring" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="122" fill="none"/></svg>
+              <button class="power" id="btnPower" aria-label="Включить или выключить обход">
+                <svg viewBox="0 0 24 24" class="power-ico"><path d="M12 3v9" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M6.3 6.6a8 8 0 1 0 11.4 0" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+              </button>
+            </div>
+            <h1 class="status dt" id="statusTitle" data-p="4" data-t="Выключено">Выключено</h1>
+            <div class="cur-chip" id="curChip" role="button" tabindex="0">
+              <span class="sdot good" id="curDot"></span>
+              <span id="curName">ALT 1</span>
+              <span class="cur-ping" id="curPing"></span>
+            </div>
+
+            <!-- Compact Live Mini-Dashboard -->
+            <div class="mini-dash" id="dashWrap">
+              <div class="dash-pills" id="dashPills"></div>
+              <div class="dash-foot">
+                <span class="dash-meta" id="dashMeta"></span>
+                <button class="dash-btn" id="btnDashRefresh" title="Проверить статусы сервисов">
+                  <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Проверить</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="altsPanel">
+            <button class="edge-alts-toggle" id="btnToggleAlts" aria-expanded="false">
+              <svg viewBox="0 0 24 24" class="edge-arrow-ico" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="edge-toggle-lines" id="altsToggleLabel">
+                <span>Режимы</span>
+                <span>обхода</span>
+              </div>
+            </button>
+
+            <div class="panel-head">
+              <h2>Режимы</h2>
+              <div class="panel-actions">
+                <span class="prog-text" id="progText"></span>
+                <button class="btn" id="btnTestAll" title="Измерить пинг всех режимов">Все</button>
+                <button class="btn primary" id="btnTest" title="Найти рабочий режим автоматически">Автоподбор</button>
+                <button class="btn-close-alts" id="btnCloseAlts" title="Свернуть режимы обхода">
+                  <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="prog" id="prog" hidden><i id="progBar"></i></div>
+            <div class="mode-scroll" id="modeList"></div>
+          </div>
+        </div>
+
+        <div class="missing card" id="missingCard" hidden>
+          <div class="mcol"><h2>zapret не найден</h2><p class="mtext" id="missingText"></p></div>
+          <div class="row-btns">
+            <button class="btn primary" id="btnInstall">Скачать</button>
+            <button class="btn" id="btnChoose1">Выбрать папку</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- UNIFIED SERVICES (Sites + Hosts + Telegram) -->
+      <section class="view" id="v-services">
+        <div class="view-head">
+          <h1 class="dt" data-p="3" data-t="Сервисы">Сервисы</h1>
+          <button class="btn" id="btnHostsRefresh" style="margin-left:auto" title="Перепроверить и обновить прокси-адреса в hosts">Обновить адреса</button>
+        </div>
+        <div class="scroll">
+          <h3 class="group">Основные</h3>
+          <div class="card" id="svcMain"></div>
+
+          <h3 class="group">Telegram</h3>
+          <div class="card tg-card" id="tgCard">
+            <label class="svc tg-head" id="tgSvcRow">
+              <span class="badge" id="tgBadge"></span>
+              <span class="sw-text"><b>Telegram</b><small id="tgSubHead">Локальный прокси (tg-ws-proxy)</small></span>
+              <span class="svc-st-slot" id="tgStatusSlot"></span>
+              <input type="checkbox" id="swTg">
+              <span class="switch"></span>
+            </label>
+            <div class="tg-body" id="tgBody" hidden>
+              <div class="tg-top">
+                <div class="tg-addr">
+                  <span class="sdot good" id="tgDot"></span>
+                  <span id="tgAddr">127.0.0.1:1443</span>
+                  <small id="tgSub" class="tg-ver"></small>
+                </div>
+                <label class="tg-auto-switch">
+                  <span>Автозапуск</span>
+                  <input type="checkbox" id="swTgAuto">
+                  <span class="switch sm"></span>
+                </label>
+              </div>
+              <div class="row-btns">
+                <button class="btn primary" id="btnTgOpen">Подключить</button>
+                <button class="btn" id="btnTgCopy">Копировать</button>
+                <button class="btn" id="btnTgUpdate">Обновить</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="group">Игры и медиа</h3>
+          <div class="card" id="svcMedia"></div>
+
+          <h3 class="group">ИИ и работа <span class="group-meta" id="hostsSummary"></span></h3>
+          <div class="card" id="svcAi"></div>
+
+          <h3 class="group">Добавить свой сайт</h3>
+          <div class="card">
+            <div class="add-row">
+              <input class="input" id="siteIn" placeholder="example.com или IP домен" spellcheck="false" autocomplete="off">
+              <button class="btn primary" id="btnSiteCheck">Проверить</button>
+            </div>
+            <div class="site-verdict" id="siteVerdict" hidden></div>
+            <div class="chips" id="domChips"></div>
+            <div class="chips" id="hostsChips"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZAPRET -->
+      <section class="view" id="v-zapret">
+        <div class="view-head"><h1 class="dt" data-p="3" data-t="Zapret">Zapret</h1></div>
+        <div class="scroll">
+          <div class="warning-banner">
+            <svg viewBox="0 0 24 24" class="warn-ico" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="7.5" x2="12" y2="12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.2" r="1.1" fill="currentColor"/></svg>
+            <span>Если всё работает нормально — менять эти параметры не нужно</span>
+          </div>
+
+          <h3 class="group">Профиль</h3>
+          <div class="card">
+            <div class="field">
+              <div class="seg" id="segProfile">
+                <button data-v="standard">Стандартный</button>
+                <button data-v="games">Игры и лаунчеры</button>
+                <button data-v="max">Максимум</button>
+              </div>
+              <div class="note" id="profileNote" style="margin-top:8px"></div>
+            </div>
+          </div>
+
+          <h3 class="group">Игровой режим (вручную)</h3>
+          <div class="card"><div class="field">
+            <div class="seg" id="segGame">
+              <button data-v="off">Выкл</button><button data-v="all">TCP + UDP</button><button data-v="tcp">TCP</button><button data-v="udp">UDP</button>
+            </div>
+            <div class="note" id="gameNote"></div>
+          </div></div>
+
+          <h3 class="group">IPSet</h3>
+          <div class="card"><div class="field">
+            <div class="seg" id="segIpset">
+              <button data-v="none">Выкл</button><button data-v="loaded">Список</button><button data-v="any">Все</button>
+            </div>
+            <div class="row-btns" style="margin-top:12px"><button class="btn" id="btnIpset">Обновить список</button></div>
+            <div class="note" id="ipsetNote" style="margin-top:8px">В режиме «Выкл» фильтрация идёт только по доменам — минимальная нагрузка и пинг.</div>
+          </div></div>
+
+          <h3 class="group">Файлы</h3>
+          <div class="card">
+            <div class="field">
+              <div class="field-title">Папка</div>
+              <div class="path" id="dirPath">—</div>
+              <div class="row-btns"><button class="btn" id="btnChoose2">Изменить</button><button class="btn" id="btnOpenDir">Открыть</button></div>
+            </div>
+            <div class="field">
+              <div class="field-title">Версия zapret <span class="ver" id="verText">—</span></div>
+              <div class="row-btns"><button class="btn" id="btnCheck">Проверить обновления</button></div>
+              <div class="note" id="updNote"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIAGNOSTICS -->
+      <section class="view" id="v-diag">
+        <div class="view-head"><h1 class="dt" data-p="3" data-t="Диагностика">Диагностика</h1></div>
+        <div class="scroll">
+          <div class="warning-banner diag-hints" id="diagHints" hidden>
+            <svg viewBox="0 0 24 24" class="warn-ico" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="7.5" x2="12" y2="12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.2" r="1.1" fill="currentColor"/></svg>
+            <div class="diag-hints-list" id="diagHintsText"></div>
+          </div>
+
+          <div class="group-row">
+            <h3 class="group">Состояние системы</h3>
+            <div class="group-actions">
+              <button class="btn btn-sm" id="btnDiagRefresh">Обновить</button>
+              <button class="btn btn-sm primary" id="btnDiagCopy">Скопировать отчёт</button>
+            </div>
+          </div>
+          <div class="card diag-card">
+            <div class="diag-grid" id="diagGrid"></div>
+          </div>
+
+          <div class="group-row">
+            <h3 class="group">Проверка доступности</h3>
+            <div class="group-actions">
+              <button class="btn btn-sm primary" id="btnProbeRun">Проверить сейчас</button>
+            </div>
+          </div>
+          <div class="card diag-card">
+            <div class="probe-empty" id="probeEmpty">Нажмите «Проверить сейчас», чтобы замерить доступность включённых сервисов.</div>
+            <div class="probe-list" id="probeList"></div>
+          </div>
+
+          <div class="group-row">
+            <h3 class="group">Лог событий</h3>
+            <div class="group-actions">
+              <button class="btn btn-sm" id="btnLogCopy">Копировать</button>
+              <button class="btn btn-sm" id="btnLogClear">Очистить</button>
+            </div>
+          </div>
+          <div class="card diag-log-card">
+            <pre class="log-box" id="diagLog">Загрузка…</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="v-settings">
+        <div class="view-head"><h1 class="dt" data-p="3" data-t="Настройки">Настройки</h1></div>
+        <div class="scroll">
+          <h3 class="group">Оформление</h3>
+          <div class="card">
+            <div class="field">
+              <div class="field-title">Стиль</div>
+              <div class="seg grid2" id="segStyle">
+                <button data-v="material">Material You</button><button data-v="nothing">Nothing OS</button>
+                <button data-v="win11">Windows 11</button><button data-v="terminal">Терминал</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-title">Тема</div>
+              <div class="seg" id="segMode"><button data-v="system">Авто</button><button data-v="light">День</button><button data-v="dark">Ночь</button></div>
+            </div>
+            <label class="switch-row" id="rowTransp" hidden>
+              <span class="sw-text"><b>Прозрачность</b></span>
+              <input type="checkbox" id="swTransp"><span class="switch"></span>
+            </label>
+            <div class="field" id="accentField">
+              <div class="field-title">Цвет</div>
+              <div class="swatches" id="swatches"></div>
+            </div>
+          </div>
+
+          <h3 class="group">Автозапуск</h3>
+          <div class="card">
+            <label class="switch-row">
+              <span class="sw-text"><b>Автозапуск обхода с Windows</b></span>
+              <input type="checkbox" id="swBypass"><span class="switch"></span>
+            </label>
+            <label class="switch-row">
+              <span class="sw-text"><b>Автозапуск приложения с Windows</b></span>
+              <input type="checkbox" id="swApp"><span class="switch"></span>
+            </label>
+          </div>
+
+          <h3 class="group">Обновления и надёжность</h3>
+          <div class="card">
+            <label class="switch-row">
+              <span class="sw-text"><b>Уведомления о сбоях</b></span>
+              <input type="checkbox" id="swNotify"><span class="switch"></span>
+            </label>
+            <label class="switch-row">
+              <span class="sw-text"><b>Автоподбор при сбое</b></span>
+              <input type="checkbox" id="swHeal"><span class="switch"></span>
+            </label>
+            <label class="switch-row">
+              <span class="sw-text"><b>Автообновление zapret и Telegram-прокси</b></span>
+              <input type="checkbox" id="swAutoUpdate"><span class="switch"></span>
+            </label>
+            <div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--outline);margin-top:6px;padding-top:14px">
+              <div class="sw-text">
+                <b>Обновление EmzLink</b>
+                <small id="appUpdNote">Версия 1.0.0</small>
+              </div>
+              <button class="btn" id="btnAppUpdate">Проверить</button>
+            </div>
+          </div>
+
+          <h3 class="group">Инструменты</h3>
+          <div class="card">
+            <div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <div class="sw-text"><b>Проверка совместимости</b></div>
+              <button class="btn" id="btnScanConf">Проверить</button>
+            </div>
+            <div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--outline);margin-top:6px;padding-top:14px">
+              <div class="sw-text"><b>Мастер настройки</b></div>
+              <button class="btn" id="btnRunWizard">Запустить</button>
+            </div>
+            <div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--outline);margin-top:6px;padding-top:14px">
+              <div class="sw-text"><b>Сбросить до заводских</b></div>
+              <button class="btn danger" id="btnResetDefaults">Сбросить</button>
+            </div>
+          </div>
+
+          <div class="about">
+            <button class="tg-link" id="btnChannel"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l5.5 2L10 19l3-3.5 4.5 3.5L21 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></svg><span>t.me/EmzProject</span></button>
+            <div class="about-sub">EmzLink 1.0.0</div>
+            <button class="btn danger" id="btnQuit">Выйти из приложения</button>
+          </div>
+          <h3 class="group">Источники</h3>
+          <div class="card sources">
+            <div class="src"><b>zapret-discord-youtube</b><a data-url="https://github.com/Flowseal/zapret-discord-youtube">github.com/Flowseal/zapret-discord-youtube</a></div>
+            <div class="src"><b>zapret</b><a data-url="https://github.com/bol-van/zapret">github.com/bol-van/zapret</a></div>
+            <div class="src"><b>tg-ws-proxy</b><a data-url="https://github.com/Flowseal/tg-ws-proxy">github.com/Flowseal/tg-ws-proxy</a></div>
+            <div class="src"><b>GeoHideDNS</b><a data-url="https://github.com/Internet-Helper/GeoHideDNS">github.com/Internet-Helper/GeoHideDNS</a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FIRST RUN ONBOARDING SCREEN -->
+  <div id="firstRunModal" class="first-run-screen" hidden>
+    <div class="first-run-winbar" data-tauri-drag-region>
+      <div class="brand-mini">
+        <svg class="logo-mini" viewBox="0 0 32 32"><path d="M13.3 8.7H4.6V23.3H13.3M18.7 8.7H27.4V23.3H18.7M13.3 8.7L18.7 23.3M13.3 23.3L18.7 8.7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span>EmzLink — Первоначальная настройка</span>
+      </div>
+      <div class="win-btns">
+        <button class="wb" id="btnMinOnboard" title="Свернуть"><svg viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="wb close" id="btnCloseOnboard" title="Закрыть"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+
+    <div class="first-run-box" id="onboardStepPrompt">
+      <div class="onboard-hero-ico">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 class="onboard-title">Подобрать режим?</h2>
+      <div class="onboard-time-tag">1–2 минуты</div>
+      <p class="onboard-desc">Проверим режимы на включённых сервисах и выберем лучший.</p>
+      <div class="onboard-actions">
+        <button class="btn primary onboard-btn-main" id="btnOnboardStart">Да, подобрать</button>
+        <button class="btn onboard-btn-sub" id="btnOnboardSkip">Пропустить</button>
+      </div>
+    </div>
+
+    <div class="first-run-box" id="onboardStepTesting" hidden>
+      <div class="onboard-status-badge">Тестирование режимов</div>
+      <div class="onboard-live-alt" id="onboardLiveAlt">
+        <span class="live-name">Подготовка…</span>
+        <span class="live-ping"></span>
+      </div>
+      <div class="onboard-prog-track">
+        <div class="onboard-prog-fill" id="onboardProgFill" style="width: 0%;"></div>
+      </div>
+      <div class="onboard-prog-meta">
+        <span id="onboardProgCount">0 / 0</span>
+        <span id="onboardProgPercent">0%</span>
+      </div>
+      <div class="onboard-actions">
+        <button class="btn onboard-btn-sub" id="btnOnboardCancel">Остановить и войти</button>
+      </div>
+    </div>
+
+    <div class="first-run-box" id="onboardStepDone" hidden>
+      <div class="onboard-hero-ico success">
+        <svg viewBox="0 0 24 24" class="check-svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M7.5 12.5l3.2 3.2 6.3-6.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="onboard-title">Режим подобран</h2>
+      <div class="onboard-best-pill" id="onboardBestPill"></div>
+      <div class="onboard-actions">
+        <button class="btn primary onboard-btn-main" id="btnOnboardFinish">Начать пользоваться</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPATIBILITY CHECK -->
+  <div id="conflictModal" class="first-run-screen conflict-screen" hidden>
+    <div class="first-run-winbar" data-tauri-drag-region>
+      <div class="brand-mini" data-tauri-drag-region>
+        <svg class="logo-mini" viewBox="0 0 32 32"><path d="M13.3 8.7H4.6V23.3H13.3M18.7 8.7H27.4V23.3H18.7M13.3 8.7L18.7 23.3M13.3 23.3L18.7 8.7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span>EmzLink — Проверка совместимости</span>
+      </div>
+    </div>
+    <div class="first-run-box conflict-box">
+      <div class="onboard-hero-ico conflict-ico">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.2v5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.1" fill="currentColor"/></svg>
+      </div>
+      <h2 class="onboard-title">Найдены конфликты</h2>
+      <p class="onboard-desc">EmzLink отключит мешающие процессы и уберёт их автозапуск. Информационные предупреждения не трогаются.</p>
+      <div class="conf-list" id="confList"></div>
+      <label class="conf-opt"><input type="checkbox" id="confMigrate" checked><span>Перенести мои списки сайтов и игровой режим</span></label>
+      <label class="conf-opt" id="confRemoveRow" hidden><input type="checkbox" id="confRemove"><span>Удалить найденные старые папки: <b id="confRemovePath"></b></span></label>
+      <div class="onboard-actions">
+        <button class="btn primary onboard-btn-main" id="btnConfFix">Отключить и продолжить</button>
+        <button class="btn onboard-btn-sub" id="btnConfSkip">Не сейчас</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>

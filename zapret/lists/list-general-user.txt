@@ -1,0 +1,11 @@
+domain.example.abc
+# >>> EmzLink (managed block, edit via the app)
+animeon.cc
+animeon.cloud
+kodik.info
+kodikapi.com
+kodikplayer.com
+sempai.animeon.cloud
+shikimori.io
+www.animeon.cc
+# <<< EmzLink

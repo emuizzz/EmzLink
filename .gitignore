@@ -1,0 +1,17 @@
+# build output
+source/src-tauri/target/
+installer/Output/
+dist/
+*.zip
+
+# the exe is published in Releases, not committed
+EmzLink.exe
+
+# local state and generated runtime lists
+tgproxy/
+zapret/.emz_run.bat
+zapret/lists/emz-list-*.txt
+*.bad
+*.tmp
+Thumbs.db
+.DS_Store
